@@ -1,4 +1,6 @@
+let usernumber
 let ii=0
+let users = JSON.parse(localStorage.getItem("users")) || [];
 let name=document.getElementById("name");
 let gmail=document.getElementById("gmail");
 let password=document.getElementById("password");
@@ -69,11 +71,30 @@ function datasaver(){
   if (haserror==false){
     password.style.borderColor=""
   }
+  let result = users.some(function(gmail){
+    return users.gmail == gmail.value
+  })
+  if (result){
+    haserror=true
+    error7.innerHTML="This gmail is used"
+    error7.style.color="red"
+    gmail.style.borderColor="red"
+  } else {
+    error7.innerHTML=""
+    gmail.style.borderColor=""
+  }
   if (haserror == true){
     return;
   }
+  users.push({
+    usernumber:usernumber,
+    name:name.value,
+    gmail:gmail.value,
+    password:password.value
+  })
+  localStorage.setItem("users", JSON.stringify(users));
   ii++
-  console.log("user number " + ii)
+  usernumber="user number " + ii
   console.log("Name: " + name.value)
   console.log("Gmail: " + gmail.value)
   console.log("Password: " + password.value)
@@ -81,3 +102,4 @@ function datasaver(){
 function showpassword(){
   checkpass.checked == true ? password.type="text" : password.type="password"
 }
+console.table(users)
