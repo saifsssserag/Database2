@@ -74,7 +74,7 @@ function datasaver(){
   let result = users.some(function(gmail){
     return users.gmail == gmail.value
   })
-  if (result){
+  if (result && gmail.value.endsWith("@gmail.com")){
     haserror=true
     error7.innerHTML="This gmail is used"
     error7.style.color="red"
