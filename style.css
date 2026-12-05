@@ -1,0 +1,26 @@
+body {
+  background-color:lightblue;
+}
+.cw {
+  color:white;
+}
+.error {
+  margin:0;
+  padding:0;
+}
+.error:empty {
+  display:none;
+}
+.b1 {
+  position:relative;
+  right:8px;
+  top:400px
+}
+.b1:hover {
+  background-color:green;
+  transition:1s;
+}
+.b1 {
+  width:382px;
+  height:50px;
+}
